@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ya_topic" />
+  <EntityRelationship Name="lk_ya_topic_createdby" />
+  <EntityRelationship Name="lk_ya_topic_modifiedby" />
+  <EntityRelationship Name="owner_ya_topic" />
+  <EntityRelationship Name="team_ya_topic" />
+  <EntityRelationship Name="user_ya_topic" />
+  <EntityRelationship Name="ya_topicshare_ya_topic_ya_topic" />
+  <EntityRelationship Name="ya_topicshare_ya_user_systemuser" />
+</EntityRelationships>

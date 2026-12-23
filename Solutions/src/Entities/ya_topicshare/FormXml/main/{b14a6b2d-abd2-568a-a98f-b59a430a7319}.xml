@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b14a6b2d-abd2-568a-a98f-b59a430a7319}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{829717d7-f815-5540-bb24-f6224aa70959}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{2537ded0-5220-5b77-965c-724456ca6e24}" name="General"><labels><label description="アプリかフローで共有すると作られます" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{74dd8848-e1a8-5c3f-a876-dc5c5f1c46fa}"><labels><label description="名前" languagecode="1041" /></labels><control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" disabled="true" /></cell></row>
+<row><cell id="{2cd74f0c-abbe-5743-96f2-ff2b98d8c0a1}"><labels><label description="Topic" languagecode="1041" /></labels><control id="ya_topic" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_topic" disabled="true" /></cell></row>
+<row><cell id="{04a8bcfa-e784-50da-b374-517d0f7fea10}"><labels><label description="共有先" languagecode="1041" /></labels><control id="ya_user" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_user" disabled="true" /></cell></row>
+<row><cell id="{189369dc-c29f-514c-b39c-3e7ca6b6ecfe}"><labels><label description="渡した権限" languagecode="1041" /></labels><control id="ya_rights" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_rights" disabled="true" /></cell></row>
+</rows></section></sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true"><Everyone /></DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>

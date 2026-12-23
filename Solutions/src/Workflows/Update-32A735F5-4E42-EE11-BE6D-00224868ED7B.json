@@ -1,0 +1,303 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_b908e"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "impersonation": {
+          "source": "invoker"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_shareassign_office365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ShareAssign 管理者のメール (ya_shareassign_adminmail)": {
+          "defaultValue": "-",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_shareassign_adminmail",
+            "description": "フローが失敗したときに知らせる宛先。- なら知らせない"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Topic の ID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "対象の Topic の GUID",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "ユーザーの ID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "相手のユーザー (systemuser) の GUID",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Updateの処理": {
+          "runAfter": {},
+          "type": "Scope",
+          "actions": {
+            "Topicを探す": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_topics",
+                  "$select": "ya_name",
+                  "$filter": "ya_topicid eq @{trim(triggerBody()?['text'])}",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "ユーザーを探す": {
+              "runAfter": {
+                "Topicを探す": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "$select": "fullname,isdisabled",
+                  "$filter": "systemuserid eq @{trim(triggerBody()?['text_1'])} and isdisabled eq false",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "見つからないとき": {
+              "runAfter": {
+                "ユーザーを探す": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@empty(outputs('Topicを探す')?['body/value'])",
+                      true
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@empty(outputs('ユーザーを探す')?['body/value'])",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "見つからないことを返す": {
+                  "runAfter": {},
+                  "type": "Response",
+                  "kind": "PowerApp",
+                  "inputs": {
+                    "statusCode": 200,
+                    "body": {
+                      "result": "指定した Topic か、有効なユーザーが見つかりません。ID を確かめてください。"
+                    },
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "title": "結果",
+                          "type": "string",
+                          "x-ms-dynamically-added": true
+                        }
+                      }
+                    }
+                  },
+                  "description": "OK なら成功。それ以外は、うまくいかなかった理由"
+                },
+                "見つからないので終了する": {
+                  "runAfter": {
+                    "見つからないことを返す": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Failed",
+                    "runError": {
+                      "message": "指定した Topic か、有効なユーザーが見つかりません。ID を確かめてください。"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "行を更新する": {
+              "runAfter": {
+                "見つからないとき": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_topics",
+                  "recordId": "@first(outputs('Topicを探す')?['body/value'])?['ya_topicid']",
+                  "item/ownerid@odata.bind": "/systemusers(@{first(outputs('ユーザーを探す')?['body/value'])?['systemuserid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "description": "所有者の列に /systemusers(GUID) を渡す"
+            },
+            "結果を返す": {
+              "runAfter": {
+                "行を更新する": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "result": "OK"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "title": "結果",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    }
+                  }
+                }
+              },
+              "description": "OK なら成功。それ以外は、うまくいかなかった理由"
+            }
+          }
+        },
+        "失敗したときの処理": {
+          "runAfter": {
+            "Updateの処理": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "管理者のメールがあるとき": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "contains": [
+                  "@parameters('ShareAssign 管理者のメール (ya_shareassign_adminmail)')",
+                  "@@"
+                ]
+              },
+              "actions": {
+                "管理者に通知する": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('ShareAssign 管理者のメール (ya_shareassign_adminmail)')",
+                      "emailMessage/Subject": "[ShareAssign] Topic の割り当てに失敗しました",
+                      "emailMessage/Body": "<p>フロー「Update」の実行に失敗しました。</p><p><a href=\"https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentName']}/flows/@{workflow()?['name']}/runs/@{workflow()?['run']?['name']}\">実行の詳細</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "失敗で終了する": {
+              "runAfter": {
+                "管理者のメールがあるとき": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "Topic の割り当てに失敗しました"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

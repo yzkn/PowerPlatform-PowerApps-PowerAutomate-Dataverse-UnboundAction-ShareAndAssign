@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>ya_topics_a65e0</Name>
+  <AppVersion>2026-12-23T08:01:23Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26121.9.0</CreatedByClientVersion>
+  <MinClientVersion>3.26121.9.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26121.9","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","sienaVersion":"20261223T072148Z-3.23082.17.0","m365CopilotSettingValue":"0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>Topics</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"5018400c-7188-4290-8316-2be62832263e":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["レコードの共有（GrantAccess）"],"dependencies":["7b248a97-9226-42d3-8909-7829579cf009"],"dependents":[],"parameterHints":{"workflowName":{"value":"12ddc545-5228-4a4d-9387-87533e4e2ee2"},"workflowEntityId":{"value":"42a47378-4542-ee11-be6d-00224868ed7b"},"workflowDisplayName":{"value":"レコードの共有（GrantAccess）"},"7b248a97-9226-42d3-8909-7829579cf009":{"value":"shared_commondataserviceforapps"}},"parameterHintsV2":{"workflowName":{"value":"12ddc545-5228-4a4d-9387-87533e4e2ee2"},"workflowEntityId":{"value":"42a47378-4542-ee11-be6d-00224868ed7b"},"workflowDisplayName":{"value":"レコードの共有（GrantAccess）"},"shared_commondataserviceforapps":{"value":"7b248a97-9226-42d3-8909-7829579cf009"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard"},"7b248a97-9226-42d3-8909-7829579cf009":{"id":"/providers/microsoft.powerapps/apis/shared_commondataserviceforapps","displayName":"Microsoft Dataverse","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png","dataSources":[],"dependencies":[],"dependents":["5018400c-7188-4290-8316-2be62832263e","f234b088-22da-4d56-bf37-3e67a20f52d5"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Premium","authenticationType":"Oauth"},"f234b088-22da-4d56-bf37-3e67a20f52d5":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["レコードの共有の取り消し（RevokeAccess）"],"dependencies":["7b248a97-9226-42d3-8909-7829579cf009"],"dependents":[],"parameterHints":{"workflowName":{"value":"acf2e706-791e-4979-b738-a44abd28e1d0"},"workflowEntityId":{"value":"064d9346-7e7b-5fbc-b23a-b3e799507a33"},"workflowDisplayName":{"value":"レコードの共有の取り消し（RevokeAccess）"},"7b248a97-9226-42d3-8909-7829579cf009":{"value":"shared_commondataserviceforapps"}},"parameterHintsV2":{"workflowName":{"value":"acf2e706-791e-4979-b738-a44abd28e1d0"},"workflowEntityId":{"value":"064d9346-7e7b-5fbc-b23a-b3e799507a33"},"workflowDisplayName":{"value":"レコードの共有の取り消し（RevokeAccess）"},"shared_commondataserviceforapps":{"value":"7b248a97-9226-42d3-8909-7829579cf009"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard"}}</ConnectionReferences>
+  <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified"}},"dataSources":{"Topics":{"entitySetName":"ya_topics","logicalName":"ya_topic"},"ユーザー ":{"entitySetName":"systemusers","logicalName":"systemuser"},"共有の記録":{"entitySetName":"ya_topicshares","logicalName":"ya_topicshare"},"environment_39a902ba":{"entitySetName":"Environment","logicalName":"environment_39a902ba"}}}}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[{"dependencyid":"42a47378-4542-ee11-be6d-00224868ed7b","componenttype":29,"componenttypeplatformname":"Workflow"},{"dependencyid":"064d9346-7e7b-5fbc-b23a-b3e799507a33","componenttype":29,"componenttypeplatformname":"Workflow"},{"logicalname":"ya_topic","componenttype":1},{"logicalname":"systemuser","componenttype":1},{"logicalname":"ya_topicshare","componenttype":1}]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/ya_topics_a65e0_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/ya_topics_a65e0_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/ya_topics_a65e0_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>
